@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DG FORMATION PILOT</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A1F44">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DG PILOT">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  :root { --navy:#0A1F44; --blue:#1E4FBF; --red:#E30613; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:linear-gradient(160deg,#16367A,var(--navy)); color:#fff;
+         font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; text-align:center; padding:24px; }
+  main { max-width:420px; width:100%; }
+  img { width:180px; height:180px; }
+  h1 { font-size:1.6rem; margin:18px 0 4px; letter-spacing:.02em; }
+  .bar { width:150px; height:6px; margin:10px auto 18px;
+         background:linear-gradient(90deg,#3B82F6 33%,#fff 33% 66%,var(--red) 66%); border-radius:3px; }
+  p { margin:0 0 22px; opacity:.85; }
+  a.btn { display:inline-block; background:var(--red); color:#fff; text-decoration:none; font-weight:700;
+          padding:14px 34px; border-radius:999px; border:3px solid #fff; font-size:1.05rem; }
+  .hint { margin-top:26px; font-size:.85rem; opacity:.7; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icons/logo-360.png" alt="Logo DG Formation">
+  <h1>DG FORMATION PILOT</h1>
+  <div class="bar"></div>
+  <p id="msg">Pilotage administratif, réglementaire et qualité</p>
+  <a class="btn" id="go" href="#">Ouvrir PILOT</a>
+  <div class="hint">Former, prévenir, protéger</div>
+</main>
+<script>
+  // ▼▼▼ Lien de déploiement Google Apps Script (se termine par /exec) ▼▼▼
+  var PILOT_URL = "https://script.google.com/macros/s/AKfycbwnk6Tyo5YPlW8T3xg6oJoU74iXaLrsprPKHO6cVnBx-bv6pglJPv-0-HvnNUr_A087/exec";
+  // ▲▲▲
+
+  document.getElementById("go").href = PILOT_URL;
+  var installed = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  if (installed && PILOT_URL.indexOf("https://") === 0) {
+    document.getElementById("msg").textContent = "Ouverture de PILOT…";
+    window.location.replace(PILOT_URL);
+  }
+  if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(function(){}); }
+</script>
+</body>
+</html>
